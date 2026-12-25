@@ -200,9 +200,14 @@ func packDecryptionRulesFromSdk(ctx context.Context, sdk security_services.Decry
 	var model models.DecryptionRules
 	var d diag.Diagnostics
 	// Handling Primitives
-	// Standard primitive packing
-	model.Action = basetypes.NewStringValue(sdk.Action)
-	tflog.Debug(ctx, "Packed primitive value", map[string]interface{}{"field": "Action", "value": sdk.Action})
+	// The API may omit action on decryption rules; expose that as null rather than an empty string.
+	if sdk.Action != "" {
+		model.Action = basetypes.NewStringValue(sdk.Action)
+		tflog.Debug(ctx, "Packed primitive value", map[string]interface{}{"field": "Action", "value": sdk.Action})
+	} else {
+		model.Action = basetypes.NewStringNull()
+		tflog.Debug(ctx, "Packed absent primitive value as null", map[string]interface{}{"field": "Action"})
+	}
 	// Handling Lists
 	if sdk.Category != nil {
 		tflog.Debug(ctx, "Packing list of primitives for field Category")

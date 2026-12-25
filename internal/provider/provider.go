@@ -235,7 +235,7 @@ func (p *ScmProvider) Configure(ctx context.Context, req provider.ConfigureReque
 		"mobile_agent":        setup.GetMobileAgentAPIClient(setupClient),
 		"network_services":    setup.GetNetworkServicesAPIClient(setupClient),
 		"objects":             setup.GetObjectsAPIClient(setupClient),
-		"security_services":   setup.GetSecurityServicesAPIClient(setupClient),
+		"security_services":   tfProviderSecurityServices.WithDecryptionRuleCompat(setup.GetSecurityServicesAPIClient(setupClient)),
 		"ztna_connector_all":  setup.GetZtnaConnectorAllAPIClient(setupClient),
 		"config_operations":   setup.GetConfigOperationsAPIClient(setupClient),
 	}
